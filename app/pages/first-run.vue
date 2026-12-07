@@ -46,7 +46,7 @@ async function save() {
     <p v-else-if="done" class="alert ok" role="status">Saved. The data was imported and your administrator account was created. The system restarts and opens the sign-in page…</p>
     <form v-else novalidate @submit.prevent="save">
       <h2>1. AI service key</h2>
-      <p class="hint">The key is yours; the AI service charges your account (about USD 0.003 per question). It is stored only on this computer and never shown again in full. Get a key at platform.openai.com or console.anthropic.com.</p>
+      <p class="hint">The key is yours; the AI service charges your account (about USD 0.0004 per question). It is stored only on this computer and never shown again in full. Get a key at platform.openai.com or console.anthropic.com.</p>
       <div class="grid">
         <div class="field"><label for="prov">AI service</label><select id="prov" v-model="f.provider"><option value="openai">OpenAI (or compatible)</option><option value="anthropic">Anthropic</option></select></div>
         <div class="field" style="grid-column: span 2"><label for="key">Key</label><input id="key" v-model="f.apiKey" type="password" autocomplete="off"></div>

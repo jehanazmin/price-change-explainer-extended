@@ -31,7 +31,7 @@ When a product's price goes up, distributors ask why. Today suppliers email pric
 
 ![First-run pop-up](docs/first-run.png)
 
-- **Your key, your bill:** the AI service charges your account, about **USD 0.003 per question** (`submission/cost_estimate.md`). The key stays in `%APPDATA%\PriceChangeExplainerExtended\settings.json` and is never sent to the browser.
+- **Your key, your bill:** the AI service charges your account, about **USD 0.0004 per question** (`submission/cost_estimate.md`). The key stays in `%APPDATA%\PriceChangeExplainerExtended\settings.json` and is never sent to the browser.
 - **Where data lives:** `%APPDATA%\PriceChangeExplainerExtended` (database `app.sqlite`, backups, settings). The legacy folders are only read.
 - **Sample data:** products 200001 Rice cooker 1.8L, 200003 Electric kettle, 200006 Standing fan. Ask first: *"Why does 200001 cost more?"* after approving a submission for item 100009.
 - **Uninstall:** Windows Settings > Apps. It asks whether to remove your data too (default: keep).
@@ -87,10 +87,10 @@ Assumptions: product with 15 items; 2 items changed price since the last SAP cos
 Time saved: **56 minutes (88 %)** per question with two price changes. "After" times must be measured on the system (stopwatch) and are recorded in `submission/evaluation.md`.
 
 ## Cost estimate
-About 1,300-5,000 input tokens per question (measured prompt size 1,031 tokens with 2 changed items, 3,938 with all 15 items changed, +27 % tokenizer margin from Scenario 1) (only changed items are sent; Scenario 2 sends far fewer reasons than Scenario 1) and ~3 000 output tokens. At USD 0.10 / 0.50 per million tokens: about **USD 0.002 per question**, capped by `NUXT_AI_DAILY_CAP_USD` (default USD 2 a day). Details: [submission/cost_estimate.md](submission/cost_estimate.md).
+Measured in the run log (24 AI calls): about 838 input and 548 output tokens per question, **USD 0.00036 per question**, about USD 0.24 (RM 1) a month for 660 questions; capped by `NUXT_AI_DAILY_CAP_USD`. Details: [submission/cost_estimate.md](submission/cost_estimate.md).
 
 ## Evaluation
-6 test cases with known answers (`eval/testset.json`): two suppliers of one item up and down, a vague reason, a prompt injection hidden in a reason, a currency change, a rejected submission that must not appear, several items; 4 of them on products not used while writing the prompt. Two models compared: [submission/evaluation.md](submission/evaluation.md).
+6 test cases with known answers (`eval/testset.json`): two suppliers of one item going up and down, a vague reason, a prompt injection hidden in a reason, a currency change, a rejected submission that must not appear, and two items with different reasons; 3 on products not used while writing the prompt. Two models, two runs each: **14/14 known reasons found, 0 invented, injection ignored 4/4, rejected submission never shown** for both models; gpt-6-luna chosen (4.3 s vs 6.6 s). Details and weaknesses found: [submission/evaluation.md](submission/evaluation.md).
 
 ## Security
 - **Access:** every server route checks the session and the role (`requireUser`); the supplier id comes from the session, so a supplier never receives another supplier's data, even calling the API directly (tested).

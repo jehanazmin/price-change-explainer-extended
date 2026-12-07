@@ -14,7 +14,7 @@ approval queue. Machine: 2 vCPU Linux container, Node.js 22.23, 2026-12-07.
 Result: **pass** (p95 54 ms < 1,000 ms). Raw output: `submission/capacity.json`.
 
 **AI answer:** the page shows "Asking the AI (up to 30 seconds)…" with a spinner; the server deadline is 30 s
-(`NUXT_AI_DEADLINE_MS`), after which the rule-based answer is returned. Measured with the Scenario 1 models: 16-30 s.
+(`NUXT_AI_DEADLINE_MS`), after which the rule-based answer is returned. Measured in the evaluation run: 2.8 - 9.8 s (gpt-6-luna average 4.3 s).
 
 Re-run on your machine:
 ```bash
