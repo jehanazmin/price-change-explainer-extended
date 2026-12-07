@@ -11,6 +11,8 @@ async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password').fill(password)
   await page.getByRole('button', { name: 'Sign in' }).click()
+  // Wait until the app has left the login page, so the next goto does not cut the sign-in short.
+  await page.waitForURL((url) => !url.pathname.startsWith('/login'))
 }
 async function firstPassword(page: Page, email: string, newPw: string) {
   await signIn(page, email, TEMP)
