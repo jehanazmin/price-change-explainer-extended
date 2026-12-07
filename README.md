@@ -56,9 +56,12 @@ Full steps in [DEVELOPING.md](DEVELOPING.md). In short:
    `admin@demo.test`, `items@demo.test`, `proc@demo.test`, `kilat@demo.test` (supplier Kilat Manufacturing), `harmoni@demo.test` (supplier Harmoni Industrial) - password `Demo-pass-2026`. All names are fictional.
 
 ## Example
-Kilat Manufacturing submits item 100009 *Inner pot stainless 304*: MYR 13.88 → **14.50** per 1 from 2026-12-20, reason *"Stainless steel 304 coil price up 8% since November"* (+4.47 %, not flagged). The item manager approves it. Procurement opens 200001 Rice cooker 1.8L for 2026-12-20:
-last year 58.0214 MYR · SAP now 61.6005 MYR · **re-costed 61.7555 MYR (+0.1550 vs SAP, +3.7341 vs last year)** · re-costing reproduces SAP: **Yes**.
-100009 explains 100 % of the change vs SAP: *S1 "Stainless steel 304 coil price up 8% since November" - Kilat Manufacturing, MYR 13.88 → 14.50, effective 2026-12-20, approved by the item manager*. (Kilat is one of four suppliers of 100009, so the average moves by 0.62 / 4 = 0.155.)
+Two suppliers of item 100009 *Inner pot stainless 304* submit new prices effective 2027-01-16:
+Harmoni Industrial MYR 12.83 → **13.5998** (+6 %), reason *"Stainless steel 304 coil price up 8% since November"*;
+Kilat Manufacturing MYR 13.88 → **13.3248** (−4 %), reason *"Volume discount for 2027 annual contract commitment"*.
+A third submission (+41.9 % on a sensor) is flagged and rejected by the item manager. Procurement opens 200001 Rice cooker 1.8L for 2027-01-16:
+last year 58.0214 MYR · SAP now 61.6005 MYR · **re-costed 61.6542 MYR (+0.0537 vs SAP, +3.6328 vs last year)** · re-costing reproduces SAP: **Yes**.
+100009 explains 100 % of the change vs SAP (four suppliers: (0.7698 − 0.5552) / 4 = 0.0537). The AI answer (gpt-6-luna) cites S1 under "Stainless steel price" and S2 under "Volume discount"; each reason shows its supplier, old → new price, effective date and approver. The rejected submission does not appear.
 
 ![Procurement page](docs/procurement.png)
 
