@@ -5,7 +5,7 @@ For the person who runs the system. Commands are for the Docker deployment unles
 ## 1. Install
 Requirements: Docker with Compose v2, 1 CPU, 1 GB RAM, 1 GB disk. (Without Docker: Node.js 22 LTS, see DEVELOPING.md.)
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/price-change-explainer-extended.git
+git clone https://github.com/jehanazmin/price-change-explainer-extended.git
 cd price-change-explainer-extended
 cp .env.example .env          # then edit it - section 2
 docker compose up -d --build

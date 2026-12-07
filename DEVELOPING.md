@@ -2,7 +2,7 @@
 
 ## Get the code
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/price-change-explainer-extended.git
+git clone https://github.com/jehanazmin/price-change-explainer-extended.git
 cd price-change-explainer-extended
 ```
 To suggest a change to someone else's copy: fork, clone your fork, open a pull request.

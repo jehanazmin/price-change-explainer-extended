@@ -2,11 +2,11 @@
 
 A supplier price submission system for Randicor Epic Sdn Bhd: suppliers submit new prices **with a required reason**, the item manager approves them, and procurement sees each product re-costed with an AI answer explaining which items changed and why - every reason traceable to its submission.
 
-- Author: <YOUR NAME>
+- Author: Jehan Azmin
 
 ## Which scenario fits you?
 This is **Scenario 2**: a new supplier price submission system that the company has to roll out and adopt.
-If your company is **not ready to roll out and adopt a new system** and needs a workaround on its existing files, go to [Price change explainer](https://github.com/<YOUR-USERNAME>/price-change-explainer) (Scenario 1).
+If your company is **not ready to roll out and adopt a new system** and needs a workaround on its existing files, go to [Price change explainer](https://github.com/jehanazmin/price-change-explainer) (Scenario 1).
 
 ## Problem
 When a product's price goes up, distributors ask why. Today suppliers email price lists, the item manager types prices and (often vague or blank) reasons into 49 Excel files in four layouts, and procurement compares BOMs by hand and digs through those files - about 50 minutes per question, and a third of the reasons are blank or vague. This system captures the reason **at the source**: a supplier cannot submit a price without one, the item manager checks it before approving, and procurement gets the answer in seconds.
@@ -23,7 +23,7 @@ When a product's price goes up, distributors ask why. Today suppliers email pric
 - **Designed only**: supplier self-registration, multi-language interface (Malay).
 
 ## Install and use (user copy)
-1. **Download** `PriceChangeExplainerExtended-Setup-<version>.exe` from the [Releases page](https://github.com/<YOUR-USERNAME>/price-change-explainer-extended/releases).
+1. **Download** `PriceChangeExplainerExtended-Setup-<version>.exe` from the [Releases page](https://github.com/jehanazmin/price-change-explainer-extended/releases).
 2. **Run it.** Windows may say "Windows protected your PC" (the file is not code-signed): click **More info**, then **Run anyway**. Next, Next, Finish.
 3. **Open** *Price Change Explainer Extended* from the Start menu or desktop. A black window opens (keep it open; closing it stops the system) and your browser opens.
 4. **First time only:** paste your AI key and press **Test key**, choose the SAP `exports` folder and the `company_files` folder (or tick **Use sample data**), create the first administrator, press **Save and start**.
@@ -68,7 +68,7 @@ last year 58.0214 MYR · SAP now 61.6005 MYR · **re-costed 61.6542 MYR (+0.0537
 ## Production readiness (Scenario 2)
 - **Run the production build:** `docker compose up -d --build` (or `npm run build && npm start`); never the dev server. Node.js 22.
 - **Health check:** `GET /api/health` → `{"status":"ok","database":{"status":"ok"},...}`.
-- **Tests:** `npm test` (38 unit/integration tests), `npm run test:e2e` (main journey in a browser), `npm run lint`, `npm run typecheck`. CI: ![ci](https://github.com/<YOUR-USERNAME>/price-change-explainer-extended/actions/workflows/ci.yml/badge.svg)
+- **Tests:** `npm test` (38 unit/integration tests), `npm run test:e2e` (main journey in a browser), `npm run lint`, `npm run typecheck`. CI: ![ci](https://github.com/jehanazmin/price-change-explainer-extended/actions/workflows/ci.yml/badge.svg)
 - **Backup and restore:** `npm run backup`, `npm run restore -- <file>`; tested in [submission/backup_restore_test.md](submission/backup_restore_test.md).
 - **Capacity:** 20 users, p95 54 ms ([submission/capacity.md](submission/capacity.md)).
 - **Runbook:** [docs/runbook.md](docs/runbook.md). **Data protection:** [docs/data-protection.md](docs/data-protection.md). **PR-1..PR-17 evidence:** [docs/requirements.md](docs/requirements.md).
