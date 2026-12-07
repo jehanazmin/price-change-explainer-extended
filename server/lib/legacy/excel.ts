@@ -45,7 +45,9 @@ export function parseAmount(v: Cell['value']): { value: Decimal | null, currency
 
 export interface PriceEntry {
   material: string, supplierRaw: string, effective: string, currency: string | null, price: Decimal | null,
-  per: Decimal | null, remark: string | null, pending: boolean, file: string, sheet: string, row: number, issues: string[]
+  per: Decimal | null, remark: string | null, pending: boolean, file: string, sheet: string, row: number,
+  issues: string[]    // real problems: a person should check them
+  cleaned: string[]   // formatting fixed automatically (kept for traceability)
 }
 
 function open(path: string): Sheet[] {
@@ -84,18 +86,19 @@ export function readPriceList(path: string): { entries: PriceEntry[], problems: 
       const effective = parseDate(dateCell?.value ?? null)
       if (!effective) { problems.push(`${file} row ${r}: unreadable date, row skipped`); continue }
       const issues: string[] = []
+      const cleaned: string[] = []
       const remark = cellText(get('remark'))
       if (looksFormula(remark) || looksFormula(supplierText)) issues.push('cell text looks like a spreadsheet formula; kept as plain text')
       const price = parseAmount(get('price')?.value ?? null)
       const per = parseAmount(get('per')?.value ?? null)
       const currency = cellText(get('currency'))?.toUpperCase() ?? null
-      if (price.wasText && price.value) issues.push(`price typed as text '${get('price')?.value}' - read as ${price.value}`)
-      if (per.wasText && per.value) issues.push(`price unit typed as '${get('per')?.value}' - read as per 1`)
+      if (price.wasText && price.value) cleaned.push(`price typed as text '${get('price')?.value}' - read as ${price.value}`)
+      if (per.wasText && per.value) cleaned.push(`price unit typed as '${get('per')?.value}' - read as per 1`)
       if (price.currency && currency && price.currency !== currency) issues.push(`currency column says ${currency} but the price says ${price.currency}`)
       const yellow = [...row.values()].some(c => c.fill && PENDING_FILL.has(c.fill))
       const pending = yellow || price.value == null
       entries.push({ material, supplierRaw: supplier || '', effective, currency, price: pending ? null : price.value,
-        per: per.value, remark, pending, file, sheet: sh.name, row: r, issues })
+        per: per.value, remark, pending, file, sheet: sh.name, row: r, issues, cleaned })
     }
   }
   if (!entries.length) problems.push(`${file}: no price table found`)

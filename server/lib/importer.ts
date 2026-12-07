@@ -11,7 +11,7 @@ import { EXPORT_FILES, readConditions, readCostedBom, readFx, readMaterials, rea
 import { matchVendor, readOldBom, readPriceList, type PriceEntry } from './legacy/excel.ts'
 import { audit } from './audit.ts'
 
-export interface ImportResult { runId: number, status: 'ok' | 'failed', counts: Record<string, number>, issues: number, recost?: ReturnType<typeof checkAgainstSap>, error?: string }
+export interface ImportResult { runId: number, status: 'ok' | 'failed', counts: Record<string, number>, issues: number, cleaned?: number, recost?: ReturnType<typeof checkAgainstSap>, error?: string }
 
 const sha = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex')
 
@@ -71,6 +71,7 @@ export function runImport(db: DB, exportDir: string, companyDir: string, actor?:
       }
       if (!materialIds.has(e.material)) issues.push({ kind: 'unknown_item', ref, message: `item ${e.material} is not known in SAP (kept, flagged)` })
       e.issues.forEach(m => issues.push({ kind: 'file_problem', ref, message: m }))
+      e.cleaned.forEach(m => issues.push({ kind: 'cleaned', ref, message: m }))   // automatic fix, not a problem
       return { ...e, vendor: v, ref }
     })
 
@@ -146,7 +147,7 @@ export function runImport(db: DB, exportDir: string, companyDir: string, actor?:
     db.prepare(`UPDATE import_runs SET status = 'ok', finished_at = ?, recost_check = ? WHERE id = ?`).run(new Date().toISOString(), JSON.stringify(recost), runId)
     const counts = JSON.parse((db.prepare('SELECT counts FROM import_runs WHERE id = ?').get(runId) as any).counts)
     audit(db, { actorId: actor?.id, actorEmail: actor?.email || 'system', action: 'import.run', entity: 'import_run', entityId: runId, newValue: { counts, issues: issues.length, recost: `${recost.matched}/${recost.lines}` } })
-    return { runId, status: 'ok', counts, issues: issues.length, recost }
+    return { runId, status: 'ok', counts, issues: issues.filter(i => i.kind !== 'cleaned').length, cleaned: issues.filter(i => i.kind === 'cleaned').length, recost }
   }
   catch (e: any) {
     const msg = String(e?.message || e)

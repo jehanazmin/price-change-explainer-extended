@@ -9,5 +9,5 @@ const [exp, comp] = [process.argv[2] || need('NUXT_LEGACY_EXPORT_DIR'), process.
 const db = openDb(dbPath())
 const r = runImport(db, exp, comp, { email: 'import-job' })
 db.close()
-console.log(JSON.stringify({ status: r.status, run: r.runId, counts: r.counts, issues: r.issues, recost: r.recost ? `${r.recost.matched}/${r.recost.lines} lines, ${r.recost.productsMatched}/${r.recost.products} products reproduce SAP` : undefined, error: r.error }, null, 2))
+console.log(JSON.stringify({ status: r.status, run: r.runId, counts: r.counts, issues: r.issues, cleanedAutomatically: r.cleaned, recost: r.recost ? `${r.recost.matched}/${r.recost.lines} lines, ${r.recost.productsMatched}/${r.recost.products} products reproduce SAP` : undefined, error: r.error }, null, 2))
 process.exit(r.status === 'ok' ? 0 : 1)
