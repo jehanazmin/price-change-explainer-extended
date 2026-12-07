@@ -2,8 +2,6 @@
 
 A supplier price submission system for Randicor Epic Sdn Bhd: suppliers submit new prices **with a required reason**, the item manager approves them, and procurement sees each product re-costed with an AI answer explaining which items changed and why - every reason traceable to its submission.
 
-- Author: Jehan Azmin
-
 ## Which scenario fits you?
 This is **Scenario 2**: a new supplier price submission system that the company has to roll out and adopt.
 If your company is **not ready to roll out and adopt a new system** and needs a workaround on its existing files, go to [Price change explainer](https://github.com/jehanazmin/price-change-explainer) (Scenario 1).
@@ -38,7 +36,8 @@ When a product's price goes up, distributors ask why. Today suppliers email pric
 - **Troubleshooting:** *page does not open* - open the address shown in the black window; *key rejected* - Administrator > AI settings; *port in use* - the next free port is used automatically (see the black window); *folder not accepted* - the exports folder needs the 5 SAP files, the company folder needs `price_lists` and `Old Product Bom`.
 
 ## Demo video
-<paste the https://github.com/user-attachments/... link here on its own line>
+
+https://github.com/user-attachments/assets/49193d60-dd96-4785-a0fc-6a9fb84d8d9d
 
 ## Architecture
 ![Architecture](docs/architecture.png)
@@ -124,3 +123,6 @@ Built with help from Claude (Anthropic) as coding assistant and mentor: data ana
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+- Author: Jehan Azmin
+  
