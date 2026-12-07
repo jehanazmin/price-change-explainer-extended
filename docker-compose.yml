@@ -1,0 +1,23 @@
+# PR-1: one command - docker compose up -d --build   (settings come from .env; see .env.example)
+name: price-change-explainer-extended
+services:
+  app:
+    build: .
+    image: price-change-explainer-extended:1.0.0
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      NUXT_DB_PATH: /data/app.sqlite
+      NUXT_LEGACY_EXPORT_DIR: /legacy/exports
+      NUXT_LEGACY_COMPANY_DIR: /legacy/company_files
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - appdata:/data                       # database survives restarts and rebuilds
+      - ./backups:/backups
+      - ${LEGACY_EXPORT_DIR:-./sample_data/exports}:/legacy/exports:ro          # legacy files: read only
+      - ${LEGACY_COMPANY_DIR:-./sample_data/company_files}:/legacy/company_files:ro
+    restart: unless-stopped
+    stop_grace_period: 20s
+volumes:
+  appdata:

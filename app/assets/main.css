@@ -1,0 +1,41 @@
+/* Plain, accessible styles: contrast >= 4.5:1, visible focus, works from 320 px wide. */
+:root { --ink:#1d2433; --muted:#4f5a6e; --line:#cfd6e2; --bg:#f5f7fa; --card:#fff; --accent:#1f4e9c; --accent-ink:#fff; --up:#a4231b; --down:#1b6436; --warn:#7a4f00; --warn-bg:#fff4dc; }
+* { box-sizing: border-box; }
+html { font: 16px/1.5 system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+body { margin: 0; }
+a { color: var(--accent); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: #fff; padding: 6px 10px; z-index: 10; }
+header.top { background: #15233e; color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+header.top a { color: #fff; text-decoration: none; padding: 4px 2px; } header.top a.router-link-active { border-bottom: 2px solid #f2b705; }
+header.top .brand { font-weight: 650; margin-right: auto; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px; }
+h1 { font-size: 1.4rem; margin: 4px 0 14px; } h2 { font-size: 1.1rem; margin: 0 0 10px; } h3 { font-size: 1rem; margin: 14px 0 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+input, select, textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid #8a94a6; border-radius: 6px; background: #fff; color: var(--ink); }
+textarea { min-height: 80px; }
+input[type=checkbox] { width: auto; }
+button, .btn { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; display: inline-block; }
+button.secondary, .btn.secondary { background: #fff; color: var(--accent); }
+button.danger { background: var(--up); border-color: var(--up); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.field { margin-bottom: 12px; } .hint { color: var(--muted); font-size: .85rem; } .error-text { color: var(--up); font-size: .9rem; margin-top: 4px; }
+.alert { padding: 10px 12px; border-radius: 6px; margin: 10px 0; border: 1px solid; }
+.alert.error { color: var(--up); background: #fdeceb; border-color: #e9a29d; } .alert.ok { color: var(--down); background: #e9f6ee; border-color: #9ccfae; }
+.alert.warn { color: var(--warn); background: var(--warn-bg); border-color: #e6c27a; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; } .table-wrap { overflow-x: auto; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { background: #eef1f6; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .8rem; border: 1px solid; white-space: nowrap; }
+.b-pending { color: var(--warn); } .b-approved, .b-in-effect, .b-explained { color: var(--down); } .b-rejected, .b-no_submitted_reason, .b-vague_only { color: var(--up); } .b-partly, .b-flag { color: var(--warn); }
+.up { color: var(--up); } .down { color: var(--down); } .muted { color: var(--muted); }
+.kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px; } .kpi .v { font-size: 1.25rem; font-weight: 650; } .kpi .l { font-size: .8rem; color: var(--muted); }
+.quote { background: #f1f4f9; border-left: 3px solid #8a94a6; padding: 5px 9px; margin: 4px 0; font-size: .9rem; } .quote .src { display: block; color: var(--muted); font-size: .8rem; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #c9d3e6; border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+@media (max-width: 640px) { main { padding: 10px; } .hide-sm { display: none; } }

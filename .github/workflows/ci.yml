@@ -1,0 +1,25 @@
+# PR-13: lint, type check, tests, build and the end-to-end test on every push.
+name: ci
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Production dependencies have no high or critical vulnerabilities (PR-11)
+        run: npm audit --omit=dev --audit-level=high
+      - name: No secrets committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$'; then echo ".env is committed"; exit 1; fi
+          if git grep -n -I -E "sk-[A-Za-z0-9_-]{20,}"; then echo "possible key committed"; exit 1; fi

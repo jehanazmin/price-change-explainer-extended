@@ -1,0 +1,54 @@
+# Builds the Windows installer on a v* tag and attaches it to the GitHub Release.
+# Bundles: node.exe (the runner's Node 22), the production build (.output, with Windows native modules),
+# migrations, prompts, sample data and the launcher. No .env, keys, accounts, tests or company data.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Assemble the program folder
+        shell: pwsh
+        run: |
+          $d = "dist\app"
+          New-Item -ItemType Directory -Force -Path "$d\server\lib" | Out-Null
+          Copy-Item -Recurse .output, prompts, sample_data $d
+          Copy-Item -Recurse server\lib\migrations "$d\server\lib\migrations"
+          Copy-Item installer\launcher.mjs $d
+          Copy-Item (Get-Command node).Source "$d\node.exe"
+      - name: Smoke test the assembled program
+        shell: pwsh
+        run: |
+          $env:APPDATA = "$env:RUNNER_TEMP\appdata"
+          $p = Start-Process -FilePath dist\app\node.exe -ArgumentList "dist\app\launcher.mjs" -PassThru
+          Start-Sleep -Seconds 8
+          $h = Invoke-RestMethod http://127.0.0.1:3000/api/health
+          Stop-Process -Id $p.Id -Force
+          if ($h.status -ne "ok") { throw "health check failed" }
+      - name: Check the program folder contains no key
+        shell: pwsh
+        run: |
+          if (Get-ChildItem -Recurse dist\app -Include .env -Force) { throw ".env in installer" }
+          $hit = Get-ChildItem -Recurse dist\app -File | Select-String -Pattern "sk-[A-Za-z0-9_-]{20,}" -List -ErrorAction SilentlyContinue
+          if ($hit) { throw "possible key in installer" }
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\PriceChangeExplainerExtended.iss
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/PriceChangeExplainerExtended-Setup-*.exe

@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=TB; newrank=true; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff"]; edge [fontname="Helvetica", fontsize=9];
+  sup [label="Supplier\n(browser, phone or PC)", shape=ellipse]; im [label="Item manager", shape=ellipse]; pr [label="Procurement", shape=ellipse]; ad [label="Administrator", shape=ellipse];
+  subgraph cluster_legacy { label="LEGACY SAP (unchanged, display only)"; style=filled; fillcolor="#eeeeee"; color="#999999";
+    db [label="SQL Server\n(never accessed)", shape=cylinder, fillcolor="#dddddd"]; sap [label="SAP screens / EXPORT\nME12 (manual price entry)"]; db -> sap [style=dashed]; }
+  subgraph cluster_files { label="FILES (read only)"; style=filled; fillcolor="#fff7e0"; color="#d9a400";
+    exp [label="exports/ SAP_EXPORT_COSTED_BOM.csv,\nSAP_EXPORT_PRICE_CONDITIONS.csv, SE16_LFA1/MARA/TCURR.txt"];
+    comp [label="company_files/ price_lists/*.xlsx,\nOld Product Bom/*.xlsx"]; }
+  sap -> exp [label="exports"];
+  subgraph cluster_new { label="NEW: Nuxt 4 app (Node 22) - one process, Docker or Windows installer"; style=filled; fillcolor="#e8f0ff"; color="#1f4e9c";
+    pages [label="Pages (app/pages)\nsign-in · submit · history · approval queue\nprocurement · accounts · audit · import"];
+    api [label="Server routes (server/api)\nrequireUser(role) on every route · zod validation\nrate limits · security headers · request id logs"];
+    lib [label="Business logic (server/lib)\nsubmissions.ts (workflow) · costing.ts (SAP rule)\ncompare.ts · auth.ts (argon2) · audit.ts (hash chain)"];
+    imp [label="Import job (importer.ts)\nnpm run import / admin button\nread only, re-runnable, flags unknowns"];
+    ai [label="ai.ts + prompts/explain_v1.md\nfacts -> AI -> validate -> fallback\ntimeout · retries · rate limit · daily cap"];
+    sqlite [label="Own database: SQLite (WAL) on a volume\nmigrations · decimals as text · audit_log append-only\nusers · sessions · submissions · ai_calls · outbox", shape=cylinder, fillcolor="#dbe8ff"];
+    bak [label="backups/ (npm run backup)", shape=note];
+    csv [label="SAP_PRICE_UPDATE_*.csv\n(approved prices for SAP)", shape=note, fillcolor="#e9f6ee"];
+    pages -> api [dir=both, label="JSON, httpOnly session cookie"]; api -> lib; lib -> sqlite; imp -> sqlite; lib -> ai; sqlite -> bak [style=dashed]; lib -> csv [label="export"]; }
+  exp -> imp; comp -> imp;
+  llm [label="AI service (OpenAI-compatible / Anthropic)\nkey on the server only; only needed fields", shape=component, fillcolor="#ffe9e9"]; ai -> llm [label="HTTPS"];
+  sup -> pages; im -> pages; pr -> pages; ad -> pages;
+  csv -> im [label="download"]; im -> sap [label="enters approved prices\n(manual; SAP cannot be written by us)", color="#1b6436", fontcolor="#1b6436"];
+  exp -> imp [label="next export: importer checks SAP caught up\n(flags 'sap_not_updated')", color="#1b6436", fontcolor="#1b6436", constraint=false];
+}

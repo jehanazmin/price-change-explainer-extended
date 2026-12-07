@@ -1,0 +1,12 @@
+node_modules
+.output
+.nuxt
+.data
+backups
+.env
+*.sqlite
+test-results
+playwright-report
+dist
+build
+.git
