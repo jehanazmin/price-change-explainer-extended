@@ -1,6 +1,6 @@
 # Price Change Explainer - Extended
 
-A supplier price submission system for Randicor Epic Sdn Bhd: suppliers submit new prices **with a required reason**, the item manager approves them, and procurement sees each product re-costed with an AI answer explaining which items changed and why - every reason traceable to its submission.
+A supplier price submission system for Randicor Epic Sdn Bhd that captures the reason for a price change at the source. Suppliers cannot submit a new price without a reason, the item manager checks and approves it, and procurement sees each product re-costed with the approved prices and compared with SAP and last year's costing. An AI explains which items changed and why, citing only the actual submissions, while the legacy SAP system keeps running unchanged alongside it.
 
 - Author: Jehan Azmin
 
