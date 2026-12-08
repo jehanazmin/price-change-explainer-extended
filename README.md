@@ -2,6 +2,8 @@
 
 A supplier price submission system for Randicor Epic Sdn Bhd: suppliers submit new prices **with a required reason**, the item manager approves them, and procurement sees each product re-costed with an AI answer explaining which items changed and why - every reason traceable to its submission.
 
+- Author: Jehan Azmin
+
 ## Which scenario fits you?
 This is **Scenario 2**: a new supplier price submission system that the company has to roll out and adopt.
 If your company is **not ready to roll out and adopt a new system** and needs a workaround on its existing files, go to [Price change explainer](https://github.com/jehanazmin/price-change-explainer) (Scenario 1).
@@ -119,10 +121,7 @@ Measured in the run log (24 AI calls): about 838 input and 548 output tokens per
 - *Plan:* month 1 pilot with 5 suppliers (1 developer week for fixes, supplier onboarding 1 hour each); month 2-3 all suppliers; Excel price lists frozen read-only after month 3. Cost: hosting on an existing server, AI about RM 10 a month. Who changes: suppliers (submit online), item manager (approve instead of type), procurement (use the page). Risks: suppliers keep emailing (mitigated by proxy submissions and a clear cut-over date), SAP and the system drift apart (mitigated by the `sap_not_updated` check), single point of failure (daily backups, runbook).
 
 ## AI assistance
-Built with help from Claude (Anthropic) as coding assistant and mentor: data analysis, code drafts, tests and documentation - all reviewed, run and explained by me.
+Built with help from Claude (Anthropic) as coding assistant and mentor.
 
 ## License
 MIT. See [LICENSE](LICENSE).
-
-- Author: Jehan Azmin
-  
